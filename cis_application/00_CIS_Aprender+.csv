@@ -1,0 +1,512 @@
+"Sub
+Criterion
+ID";"Sub Criterion
+Name or Description";Day of Marking;"Aspect
+Type
+M = Meas
+J = Judg";Aspect - Description;Judg Score;"Extra Aspect Description (Meas or Judg)
+OR
+Judgement Score Description (Judg only)";"Requirement
+(Measurement Only)";WSOS Section;"Calculation Row 
+(Export only)";"Max
+Mark";;;;
+A;Funcionalidades AM;1;;;;;;;;;;;;
+;;;M;Demandas Gerais: Entrega do repositório;;"1.O projeto foi entregue dentro do servidor no tempo proposto [0.40];
+2.A nomenclatura do repositório está conforme prova: 08_Modulo_A1_XX; [0.15];
+3.Existe o APK compilado na raiz do projeto [0,10];";;1;;0,65;;;;
+;;;M;Demandas Gerais: Bateria Baixa;;"3.O Pop-Up com o alerta de bateria baixa, com a mensagem ""Atenção. Bateria Baixa."" e a imagem disponível em media-files/bateria.png, deverá ser exibido na tela do usuário:
+
+a) quando ao usar o aplicativo a bateria do equipamento apresentar carga igual a 20%, ao ser fechado o pop-up não deve aparecer mais (Não deve ficar aparecendo diversas vezes). [0,3]
+b) quando ao abrir o aplicativo a bateria do mesmo apresentar 20% de carga ou menos; [0,3]
+";;1;;0,60;;;;
+;;;M;Demandas Gerais: Internet;;"4.Caso o aplicativo inicie sem internet, na tela inicial deve ser apresentado um modal indicando a falta de conexão com internet com a mensagem “Sem conexão com internet, seus dados podem não estar completamente salvos.”[0,45]
+";;1;;0,45;;;;
+;;;M;Demandas Gerais: Fones de Ouvido e Audio;;"6.Em qualquer momento, ao conectar um fone de ouvido com fio, deve exibir uma SnackBar com o texto “Fone de ouvido conectado, o volume do dispositivo foi definido como 50%”[0,35]
+7.Em qualquer momento, ao conectar um fone de ouvido com fio, o volume do dispositivo deve ser definido em 50% do volume total do dispositivo.[0,5]";;5;;0,85;;;;
+;;;M;Demandas Gerais: Economia de Energia;;8.Caso o aplicativo inicie no modo economia de energia, na tela inicial deve ser apresentado um modal com a mensagem “Seu dispositivo está no modo economia de energia, alguns recursos podem ser limitados.”. [0,45];;5;;0,45;;;;
+;;;M;Tela Home: Componentes visuais;;"1 Deverá haver um menu sidebar contendo: Imagem de Perfil[0,05]; Opção Home[0,05]; Opção QuizMyBrain[0,05]; Opção GeniusPLay[0,05]; Opção MemoCheck[0,05]; Opção Sair[0,05];
+2.Logo do aplicativo; [0,05];
+3.Texto de boas-vindas “Bem-vindo ao Aprender+”; [0,05];";;4;;0,40;;;;
+;;;M;Tela Home: Requisitos funcionais;;"1.Ao clicar no ícone do menu, a sidebar deve ser aberta; [0,1]
+2.Ao clicar no ícone de voltar, a sidebar deve ser fechada; [0,1]
+3.Ao clicar na opção QuizMyBrain a tela correspondente deve ser aberta; [0,1]
+4.Ao clicar na opção GeniusPLay a tela correspondente deve ser aberta; [0,1]
+5.Ao clicar na opção MemoCheck a tela correspondente deve ser aberta; [0,1]
+6.Ao clicar na opção de “Sair”, o app deve ser fechado; [0,1]";;6;;0,60;;;;
+;;;M;Tela QuizMyBrain: Requisitos funcionais;;"1.Assim que iniciado as questões devem ser carregadas do JSON fornecido em media-files (Corrigir debugando o código na IDE);[0,10]
+2.Para cada questão, deve-se chamar a tela correspondente ao seu tipo (informação contida no Json). [0,10];
+";;6;;0,20;;;;
+;;;M;Tela Questões Multipla Escolha (ME): Componentes visuais;;"1.Ícone voltar [0,05];
+2.Texto “Quiz My Brain” [0,05];
+3.Texto com a questão [0,05];
+4.Textos das alternativas contendo: Letra da alternativa; 4 alternativas [0,05];Texto da alternativa; 4 alternativas [0,05];
+5.Botão “Encerrar”; [0,05]
+6.Botão “Próximo”; [0,05]";;4;;0,35;;;;
+;;;M;Tela Questões Multipla Escolha (ME): Requisitos funcionais;;"
+7.A tela deve permitir apenas visualização no formato retrato. [0,10];
+8.Ao clicar em qualquer uma das alternativas, esta deve ficar destacada; [0,05];
+9.Em uma segunda escolha, a alternativa marcada anteriormente deve ter sua cor de destaque removida; [0,05]
+10.Ao clicar em “Encerrar” o questionário deve ser encerrado imediatamente e apresentado o score total (soma do peso das questões acertadas recuperados do JSON) e voltar para tela inicial; [0,15]
+11.Ao clicar em “Próximo” deve-se destacar a alternativa correta, com uma terceira cor diferente, e manter-se na tela; [0,10]
+12.Ao clicar em “Próximo” novamente a próxima questão deverá ser exibida; [0,05]
+";;6;;0,50;;;;
+;;;M;Tela Questões Verdadeiro ou Falso (VF): Componentes Visuais;;"1. Ícone voltar [0,05]
+2. Texto “Quiz My Brain” [0,05]
+3. Texto com a questão [0,05]
+4. Caixa com texto “Falso” [0,05]
+5. Caixa com texto “Verdadeiro” [0,05]
+6. Botão “Encerrar [0,05]
+7. Botão “Próximo” [0,05]";;4;;0,35;;;;
+;;;M;Tela Questões Verdadeiro ou Falso (VF): Requisitos funcionais;;"
+9.A tela deve permitir apenas visualização no formato retrato. [0,10];
+10.Ao entrar na tela uma animação em 2D deve apresentar a funcionalidade de selecionar a alternativa por rotação do dispositivo. [0,15];
+11.Ao clicar na caixa com alternativa “Falso” esta deve ser marcada com qualquer cor da identidade visual que a destaque da outra, removendo a cor de destaque da alternativa restante; [0,05];
+12.Ao clicar na caixa com alternativa “Verdadeiro” esta deve ser marcada com qualquer cor da identidade visual que a destaque da outra, removendo a cor de destaque da alternativa restante. [0,05];
+13.Ao girar o dispositivo para a direita (horário) deve-se marcar a alternativa da direita, desmarcando a alternativa contrária. [0,15];
+14.Ao girar o dispositivo para a esquerda (anti horário) deve-se marcar a alternativa da esquerda, desmarcando a alternativa contrária. [0,15];
+15.Ao clicar em “Encerrar” o questionário deve ser encerrado imediatamente e apresentado o score total (soma do peso das questões acertadas recuperados do JSON - Acertar algumas e verificar o peso destas no Json) e voltar para tela inicial; [0,15];
+16.Ao clicar em “Próximo” a próxima questão deverá ser exibida. [0,05];
+";;6;;0,85;;;;
+;;;M;Tela Questões do tipo Relacione (REL): componentes visuais;;"1. Ícone voltar [0,05];
+2. Texto “Quiz My Brain” [0,05];
+3. Texto com a questão [0,05];
+4. 3 Caixas com os termos da questão; [0,10]
+5. 3 Caixas com o conceito da questão; [0,10]
+6. Botão “Encerrar” [0,05];
+7. Botão “Próximo” [0,05];";;4;;0,45;;;;
+;;;M;Tela Questões do tipo Relacione (REL): Requisitos funcionais;;"8.A tela deve permitir apenas visualização no formato paisagem. [0,10];
+9.Deve-se permitir relacionar a caixa de termos com a caixa de conceitos utilizando o gesto drag and drop, através da concatenaçãodos 2 itens: Exemplo:  Opção “TI” Relação: “Tecnologia da Informação” Texto apresentado: “Tecnologia da Informação: TI”;  [0,25];
+10.Ao clicar em “Encerrar” o questionário deve ser encerrado imediatamente e apresentado o score total; (soma do peso das questões acertadas recuperados do JSON - Acertar algumas e verificar o peso destas no Json); [0,10];
+11.Ao clicar em “Avançar” a próxima questão deverá ser exibida.  [0,05];
+12. Ao término das questões disponibilizadas no arquivo JSON, a aplicação deve apresentar a pontuação total do quiz. [0,10];
+";;6;;0,60;;;;
+;;;M;Tela GeniusPlay: Componentes visuais;;"1.Botão voltar;[0,05]
+2.Texto “Genius Play”;[0,05]
+3.Caixa de seleção de linguagem com as opções: Português;[0,05], Inglês;[0,05], Espanhol;[0,05]
+4.Texto “Nivel: X” (substituir o X pela fase atual);[0,10]
+5.Texto “Cronômetro: MM:SS”, aonde MM = Minuto SS = Segundos;[0,10]
+6.Pentágono com as cores Amarelo, Azul, Vermelho, Laranja e Verde;[0,10];
+7.Botão Start ao centro do pentágono;[0,10]
+8.Botão Restart;[0,05]
+9.Score de pontos;[0,10]";;5;;0,80;;;;
+;;;M;Tela GeniusPlay: Requisitos Funcionais;;"1.A tela deve permitir apenas visualização no formato retrato. [0,05];
+2.A caixa de seleção da linguagem deve iniciar de acordo com a linguagem marcada no sistema. [0,10];
+3.O usuário deverá ser capaz de selecionar qual o idioma de fala das cores que o game irá utilizar. [0,05];
+4.Ao apertar o botão start inicia o jogo (cronômetro começa a contar, botão start vira stop e é indicado pelo áudio a primeira cor) - Corrigir em dispositivo fisico; [0,05];
+5.O áudio das cores deve ser reproduzido utilizando os arquivos em media-files/genius, obedecendo a linguagem escolhida. 5 cores/aúdios (Corrigir em dispositivo fisico) [0,05] cada acerto;
+6.As sequências de cores de cada partida e mudança de nível devem ser aleatórias (Corrigir em dispositivo fisico);  [0,15];
+7.Enquanto estiver ocorrendo a fala das cores, os botões de cores devem ficar desabilitados; [0,10];
+8.No término da fala das cores os botões de cores devem ficar habilitados; [0,10];
+9.As fases são incrementadas a cada duas partidas corretas; [0,10];
+10.Na fase 1 apenas uma cor tem seu áudio reproduzido, na fase 2 apenas duas cores têm seu áudio reproduzido, na fase 3 apenas três cores têm seu áudio reproduzido e assim sucessivamente até que o jogador erre; [0,20]
+11.Ao errar uma partida, o usuário deverá receber uma mensagem com o score final e tempo, voltar a fase 1 e zera o cronômetro. [0,15];
+12.Ao pressionar o botão stop encerra o jogo, voltando ao início e zerando o score. [0,10];
+13.Ao pressionar qualquer botão de cores deve-se inserir um efeito de acesso. [0,15];
+14.Ao pressionar qualquer botão de cores deve-se reproduzir um áudio de click (ver em media-files/genius). [0,10];
+15.A cada rodada correta deve incrementar 1 ponto no score, isso deve ocorrer somente quando houver o acerto. [0,15];
+16.Ao clicar no botão Restart, deve-se finalizar o jogo, manter-se na tela e logo após isso, sem nenhuma nova ação ou interferência do usuário, iniciar o jogo novamente;[0,10]
+17.Ao clicar no botão voltar encerra o jogo e volta para a tela “Home”. [0,05];
+";;6;;1,95;;;;
+;;;M;Tela MemoCheck: Componentes visuais;;"1. Botão voltar [0,05]
+2. Texto “MemoCheck” [0,05]
+3. Texto “Tempo: 00:00” (minuto : segundos) [0,10]
+4. Texto “Acertos: 00” [0,10]
+5. Texto “Erros: 00“ [0,10]
+6. 8 imagens [0,05] por imagem;
+7. Botão “START” [0,05]
+8. Texto Tema [0,05]
+9. Caixa seleção de tema com as opções  [0,05]
+10. Ícone Configurações [0,05]";;4;;1,00;;;;
+;;;M;Tela MemoCheck: Requisitos funcionais;;"1.A tela deve iniciar com as imagens com o tema “Animais da Amazonia” (contida em media-files/memocheck/tema1 (Animais da Amazonia)) viradas para o usuário. [0,10];
+2.Sempre que as cartas forem viradas (mostrada ou escondidas) deve realizar uma animação de flip, como exemplificado no vídeo em (media-files/flip.mp4);[0,20]
+3.As imagens devem ser duplicadas e posicionadas aleatoriamente, preenchendo os 8 espaços. [0,10];
+4.Ao pressionar o botão “START”, seu texto deve ser trocado para um contador regressivo de 3 segundos. [0,10];
+5. Após os 3 segundos o botão com o contador deve apresentar a palavra “STOP” e iniciar a partida. [0,10];
+6. Ao iniciar a partida as imagens são viradas e inicia o timer. [0,10];
+7.Ao iniciar a partida a caixa de seleção de tema deve ficar desabilitada. [0,10];
+8.Quando o usuário clicar a primeira vez em qualquer imagem, a imagem clicada deverá ser mostrada. [0,10];
+9.Ao clicar na segunda imagem, se for igual a primeira ambas permanecem viradas, isso deve ocorrerr apenas se as 2 forem iguais (a mostra). [0,10];
+10.Ao clicar na segunda imagem, se for diferente da primeira ambas são viradas novamente (oculta ambas as cartas) em 1 segundo, isso deve ocorrerr apenas se as 2 forem diferentes. [0,10];
+11.Ao clicar na segunda imagem, se for igual a primeira, o contador de acertos na tela deve ser incrementado, somente o de acertos.[0,05]
+12.Ao clicar na segunda imagem, se for diferente da primeira o contador de erros na tela deve ser incrementado, somente o de erros.[0,05];
+13.Ao clicar na segunda imagem, se for diferente da primeira (errar a imagem) o dispositivo deve vibrar(Corrigir no dispositivo fisico);[0,10]
+14.Ao acertar todas as cartas o usuário deverá receber uma mensagem com o score final e tempo e encerra-se a partida; [0,10];
+15.Ao dar um tap no botão “STOP” o usuário deverá receber uma mensagem com o score final e tempo e encerra-se a partida;[0,05]
+16.Ao término da partida, através do tap no botão STOP ou o jogo sendo finalizado, os contadores de acertos e erros devem ser zerados assim como o cronometro e o botão “STOP” deve apresentar o texto “START”;” [0,05];
+17.Ao chacoalhar o celular as imagens devem ser trocadas de posição aleatoriamente. [0,10];
+18.Ao mudar o tema as imagens devem seguir o tema proposto (ver em media-files/memocheck/tema1 e tema2). [0,10];
+19.Ao clicar no ícone de configurações, a galeria deve ser aberta para que o usuário escolha quatro fotos de seu gosto para jogar. [0,15];
+20.Ao escolher as fotos na galeria as mesmas devem ser apresentadas nos cards. [0,15];
+";;6;;2,00;;;;
+;;;M;Widget: Componentes visuais;;"1.Texto: “Estou com saudades, volte aqui vamos jogar e aprender!”; [0,05]
+2.3 cards com dados em formato numérico inteiro; [0,05]
+3.Textos descritivos: QuizzMyBrain, GeniusPlay, MemoCheck; [0,10]";;5;;0,20;;;;
+;;;M;Widget: Requisitos funcionais;;"1.Devem ser aplicadas melhorias no design do widget, com base nas cores da guia de estilos da marca, não podendo haver quebra dos componentes e a posição dos componentes devem ser iguais ao do Wireframes; [0,15]
+2.As informações demonstradas no widget, devem refletir a última pontuação obtida pelo usuário no APP. Caso não tenha havido nenhum jogo, a pontuação inicial deve ser 0;[0,20]
+3.Deve ser possível incluir este widget na área de trabalho do dispositivo, através do gesto de long press no ícone do app, selecionando a opção: Widget; [0,20]
+4.Ao clicar no widget o app deve ser aberto; [0,20]";;6;;0,75;;;;
+;;;J;Aplicativo é fácil de usar;;;;2;;1,00;;;;
+;;;;;0;O aplicativo não funciona normalmente;;;;;;;;
+;;;;;1;O aplicativo funciona normalmente, mas a maioria das funções são difíceis de usar.;;;;;;;;
+;;;;;2;O aplicativo funciona normalmente e a maioria das funções é fácil de usar, algumas funções são difíceis de usar.;;;;;;;;
+;;;;;3;O aplicativo funciona normalmente e a experiência funcional é boa, todos os usuários podem aproveitar.;;;;;;;;
+;;;;;;;;;;;;;;
+A2;Funcionalidades PM;1;;;;;;;;;;;;
+;;;M;Entrega;;"O projeto foi entregue no tempo proposto (2h30 minutos) [0,15];
+O projeto foi entregue no local correto (GIT) [0,05];
+O projeto foi entregue com a nomenclatura correta: 08_Modulo_A2_XX [0,10];
+O projeto foi entregue com o APK compilado na raiz do projeto [0,10];
+Os commits seguem o padrão proposto (Um commit para cada tela) [0,40];";;1;;0,80;;;;
+;;;M;Tela Splash: Requisitos Funcionais;;"Ao iniciar o aplicativo deverá ser apresentada uma splash screen contendo a imagem da empresa centralizado tanto na vertical quanto na horizontal [0,10];
+Este splash screen deverá ser exibido por dois segundos. [0,10];
+Deve ser exibido em formato full screen, ou seja, sem exibir a status bar, action bar e/ou Navigation Bar. [0,10];
+Deve possuir um elemento de carregamento circular (loading circle) logo abaixo da imagem da empresa. Note que a imagem deve estar perfeitamente centralizada, o carregamento deve estar logo abaixo. [0,10];
+";;6;;0,40;;;;
+;;;M;Tela Splash: Requisitos Visuais;;"A animação do círculo de carregamento deve iniciar na parte superior (posição equivalente a 12 horas em um relógio) e, ao longo de 2 segundos, percorrer todo o contorno do círculo até retornar ao ponto de início. [0,10];
+Deve realizar a animação no sentido horário. [0,15];";;1;;0,25;;;;
+;;;M;Tela 01 - Autenticação: Requisitos Visuais;;"O campo ""email"" existe e está visível [0,05];
+O campo ""email"" possui um placeholder com o texto ""Email"" [0,05];
+O campo ""senha"" existe e está visível [0,05];
+O campo ""senha"" possui um placeholder com o texto ""Senha"" [0,05];
+Existe um controle que represente a funcionalidade ""Mantenha-me Conectado"" que permita ser marcado/desmarcado incluindo a alteração visual. [0,10];
+Existe um botão para efetuar o login com o texto “Acessar sistema”. [0,10];
+";;5;;0,40;;;;
+;;;M;Autenticação: Requisitos Funcionais Gerais;;"Existe uma validação no campo email que verifique a presença do ""@"" e de pelo menos um ""."" [0,15];
+Existe uma validação no campo senha, verificando se existe no mínimo 6 caracteres e contem letras e números [0,15];
+Caso o usuário insira um email que não respeite a validação, foi exibida uma mensagem indicando o erro no campo email [0,15];
+Caso o usuário insira uma senha que não respeite a validação, foi exibida uma mensagem indicando o erro no campo senha [0,15];
+Caso o usuário insira um email e senha que não respeite a validação, foi exibida uma mensagem indicando o erro no campo email [0,15];
+O campo de senha deve exibir os caracteres ocultos por padrão (utilizando bolinhas ou asteriscos) e incluir um ícone de ""olho"". [0,15];
+Ao clicar no ícone de olho do campo senha, a senha digitada deve ser revelada; um novo clique deve voltar a ocultá-la [0,15];
+Caso seja o primeiro acesso, mesmo com o controle ""Mantenha-me conectado"", não deve ser exibido o controle de autenticação pela biometria e nem deve ser possível autenticar com a biometria caso o usuário não tenha feito o login uma primeira vez com aquele usuário. [0,25];";;6;;1,30;;;;
+;;;M;Autenticação: Requisitos Funcionais JWT;;"Para realizar a autenticação do usuário, verificar se foi realizada a requisição ao endpoint #01. (verificar no endpoint de log dos tokens: https://workspace.dinizeotecnologia.com.br/worldskills/A2/view_jwt_log) [0,50];
+Caso o usuário feche o aplicativo e abra novamente, deve ser solicitado uma nova autenticação (não deve solicitar a validação, deve solicitar uma autenticação. Testar sem biometria) (verificar no endpoint de logs: https://workspace.dinizeotecnologia.com.br/worldskills/A2/view_jwt_log) [0,50];
+Ao navegar entre as telas do aplicativo, o token deverá ser validado no endpoint #02 (consultar endpoint de log dos tokens: https://workspace.dinizeotecnologia.com.br/worldskills/A2/view_jwt_log) [0,40];
+
+";;6;;1,40;;;;
+;;;M;Autenticação: Requisitos Funcionais Persistencia de Dados;;"Caso o controle ""Mantenha-me conectado"" seja marcado em um acesso, nos acessos subsequentes, o controle de biometria foi exibido [0,45];
+Mesmo com o controle ""Mantenha-me conectado"" que permite o acesso via biometria ativado, deve-se autenticar via JWT (não deve ser solicitada um validação do token e sim uma autenticação). Utilize os logs dos tokens para avaliar [0,45];";;6;;0,90;;;;
+;;;M;Autenticação: Requisitos Funcionais Tratamento De Erros;;"Caso o token esteja inválido (utilize recursos do endpoint para invalidar o token), por qualquer motivo em qualquer tela, deve-se exibir uma mensagem indicando o tipo erro [0,30];
+Caso o token esteja inválido (utilize recursos do endpoint para invalidar o token), por qualquer motivo em qualquer tela, o usuário deve ser direcionado para a tela de login [0,30];
+No caso da autenticação, caso haja algum problema, deve ser exibida uma mensagem indicando o tipo de erro [0,30];
+Caso a autenticação esteja correta, o usuário deve ser direcionado para a ""Tela inicial"" [0,30];";;6;;1,20;;;;
+;;;M;Tela Inicial: Requisitos Visuais;;"Ao topo da tela deve possuir uma mensagem ""Bem vindo, [Nome do usuário]"" onde o nome do usuário deve ser obtido dos dados armazenados do usuário (obtidos anteriormente do endopoint da API). [0,15]
+No centro da tela deve existir uma mensagem no formato de texto [0,10]
+No topo lateral esquerdo da tela deve haver um ícone/botão para exibir o menu lateral (no formato de sandwich/hamburguer) [0,10];
+O menu lateral foi construído no formato de ""navigation drawer"" (ou similar) e contém controles que permitam acessar as telas ""Lista de escolas"", ""Mapa"" e ""Logout"". [0,20]
+Na abertura deste menu, este deve ser apresentado com uma animação de “slide-in”, deslizando da esquerda para a direita [0,10];
+Na parte superior do menu existe o ícone/imagem da aplicação e o nome do app ""Aprender+"" [0,15]
+";;4;;0,80;;;;
+;;;M;Tela Inicial: Requisitos Funcionais;;"O texto no centro da tela deve conter um texto obtido da requição ao endpoint #03 [0,15];
+O nome do usuário presente na mensagem de boas vindas do item anterior deve conter apenas o primeiro nome do usuário. [0,15];
+O controle ""logout"" reseta o token de autenticação e redireciona para a tela de login sem a solicitação de biometria (mesmo que o controle de ""mantenha-me conectado"" tenha sido marcado) [0,15];
+Após o logout, o usuário deverá poder realizar o login novamente e mesmo que o usuário tenha marcado a opção “Mantenha-me Conectado”, o controle de autenticação via biometria não deve aparecer [0,15];";;6;;0,60;;;;
+;;;M;Lista de Escola: Requisitos Visuais;;"A tela possui um controle do tipo lista [0,10];
+Cada item da lista contém o nome das respectivas escolas [0,10];
+Cada item da lista contém a avaliação das respectivas escolas no formato de estrelas, contendo cinco estrelas lado a lado [0,20];
+";;4;;0,40;;;;
+;;;M;Lista de Escola: Requisitos Funcionais;;"
+Esta lista é populada conforme o retorno do endpoint #05 (Realizar a alteração do nome no banco de dados e avaliar) [0,20];
+A lista está ordenada em ordem alfabética (alterar nome no bd e avaliar) [0,10];
+A avaliação no formato de estrelas está apresentada da seguinte forma: a parte inteira do número representa a quantidade de estrelas totalmente preenchidas, enquanto a parte decimal indica o preenchimento proporcional da estrela seguinte. Exemplo: se o valor retornado for 3.6, devem ser preenchidas 3 estrelas inteiras e 60% da quarta estrela, as demais da direita ficam vazias, mas devem ser representadas [0,40];
+Ao clicar em um item da lista, deve-se abrir a tela de ""Detalhes da Escola"" com os dados da respectiva escola selecionada [0,20];
+Caso a requisição ao endpoint retorne algum erro, este deve ser exibido no formato de popup com os detalhes do erro. (desconectar internet para verificar) [0,10];";;6;;1,00;;;;
+;;;M;Detalhes da Escola: Requisitos Visuais;;"No topo da tela existe um controle com o nome da escola proveniente do endpoint #05 [0,05];
+Deve conter um botão/ícone localizado no topo para retornar a tela anterior [0,05];
+Na sequencia deve conter um controle para exibir a foto da escola [0,05];
+Na sequencia deve conter um controle para exibir a avaliação da escola no formato de “happyfaces”, conforme representado no wireframe, contendo cinco rostos com escala de cor e uma barra inferior com cinco cores conforme wireframe [0,10]
+Na sequencia, deve existir um controle para a exibição dos comentários [0,05];
+O controle de exibição dos comentários exibe os comentários de forma estruturada, ou seja, mostra os comentários e suas respostas respeitando o recuo das respostas [0,10];
+Existe um controle/conjunto que permitirá o usuário realizar um comentário [0,05];
+Existe o ícone de resposta em cada comentário que abra uma popup com controles para o usuário responder este comentário [0,05];
+Cada comentário e/ou resposta deve possuir um ícone (que represente um “like”) e um número inteiro que demonstre a quantidade de likes que este comentário teve. [0,05];";;4;;0,55;;;;
+;;;M;Detalhes da Escola: Requisitos Funcionais;;"No topo da tela, o nome da escola deve ser exibido conforme retorno na API [0,05];
+A foto da escola deve ser exibida no formato de imagem conforme retorno obtido da API [0,10];
+A avaliação da escola está exibida no formato ""happyfaces"", conforme retorno da API. O controle contem 5 rostos, indo do menos feliz (à esquerda) ao mais feliz (à direita), e uma barra colorida abaixo dividida em 5 seções: vermelho, laranja, amarelo, verde claro e verde escuro. A parte inteira do valor retornado pela API indica quanto da barra estará completamente à esquerda do indicador de progresso. Já a parte decimal representa a proporção de preenchimento na seção correspondente da barra. [0,25];
+O controle para a exibição dos comentários de forma estruturada deve conter os comentários conforme retorno da API  do endpoint #05. Deve seguir a hierarquia de comentários e respostas, onde cada comentário pode conter respostas diretas, mas respostas não podem ter novas respostas (ou seja, não há encadeamento múltiplo). As respostas devem ser exibidas com um recuo à esquerda, em relação ao comentário principal, para deixar visualmente claro que se trata de respostas vinculadas ao comentário superior. [0,10];
+O usuário deve conseguir realizar um comentário através do controle/conjunto de inserir comentário inserindo dados no endpoint [0,10];
+O usuário deve conseguir realizar uma resposta a um comentario através da popup inserindo dados no endpoint [0,10];
+Cada comentário e/ou resposta possui um número ao lado do indicador de like que demonstre a quantidade de likes que este comentário teve de acordo com o endpoint da API.[0,10];
+Ao clicar no ícone de like, deve ser realizado uma requisição no endpoint #04 para registrar o like do usuário logado. [0,10];
+O ícone de like deve ser apresentado na cor azul caso aquele comentário tenha um like do usuário logado. Nos demais casos, deve ser apresentado na cor preta (no formato outlier ou não). [0,10];
+Existe um controle que permita o usuário ser direcionado a tela ""Mapa"" com seu ponto no mapa  destacado com a cor verde e com seu modal da página “Mapa” aberto com os dados da respectiva escola.  [0,20];";;6;;1,20;;;;
+;;;M;Tela Mapa Requisitos Visuais;;"Ao abrir esta tela, um controle de carregamento (Loading) [0,10];
+A tela contém um botão de voltar [0,05];
+A tela contém um mapa [0,10];
+O mapa é carregado apresentando os indicadores/marcadores na cor vermelha [0,05];
+O mapa contém um indicador azul [0,05];
+Ao clicar no marcador, um modal é aberto [0,10];
+Este modal deve conter controles para exibir o nome da escola, sua avaliação e sua distância [0,10];
+Dentro do modal, devem existir controles para que a avaliação seja exibida no formato numérico [0,10];
+Dentro do modal, devem existir controles que mostre a distância no formato numérico [0,05];
+Dentro do modal, contem um botão para direcionar o usuário para a tela ""Detalhes da escola"" [0,10];
+O modal tem um controle para fechar este modal [0,10];
+Ainda dentro do modal, deve conter um botão “Ir Agora!” [0,10];";;4;;1,00;;;;
+;;;M;Tela Mapa: Requisitos Funcionais;;"O controle de carregamento (Loading) deve indicar o carregamento das informações do mapa e deve desaparecer ao término do carregamento [0,15];
+O botão permite o retorno para a tela anterior, retornando exatamente para a página que abriu esta tela. [0,10];
+O mapa foi apresentado centralizado nas coordenadas -15.738387121157935, -47.92534498704637 (Brasília) quando acessado pelo menu lateral [0,15];
+No mapa são apresentados os indicadores/marcadores fornecidos pelo endpoint #04 [0,10];
+No mapa existe um único indicador azul representando a localização atual do usuário no mapa [0,10];
+Ao clicar no marcador, o modal aberto mostra os dados da escola conforme endpoint [0,10];
+A avaliação deve ser exibida no formato numérico conforme retorno do endpoint, deve possuir apenas duas casas decimais, mesmo quando for um numero ""redondo"". [0,10];
+A distância calculada representando a localização do usuário até a escola selecionada, quando menor que 1000m deve ser mostrada em metros, e caso maior, em quilômetros. [0,15];
+O botão de ""Detalhes da Escola"" direciona para a tela de detalhes da escola com as devidas informações da escola selecionada [0,10];
+O botão ""Ir Agora!"" direciona para a navegação do Google Maps com a rota configurada do ponto de localização atual (GPS) até a localização da escola selecionada [0,20];
+O controle de fechar do modal fecha este elemento sem atualizar o mapa [0,05];";;5;;1,30;;;;
+;;;M;Conceitos Gerais: Requisitos Visuais;;"A tela mapa é apresentada apenas no modo retrato [0,40];
+As demais telas são apresentadas tanto no formato retrato quanto paisagem [0,40];";;5;;0,80;;;;
+;;;M;Conceitos Gerais: Requisitos Funcionais;;"Ao tirar um ""printscreen"" de qualquer tela, o usuário deverá ser notificado [0,30]
+Ao tirar um ""printscreen"" de qualquer tela, o print deverá ser enviado para o endpoint #06 [0,40]";;6;;0,70;;;;
+C1;Implementações;3;;;;;;;;;;;;
+;;;M;Instruções para o competidor 1;;O projeto foi enviado pelo GIT fornecido no tempo proposto;;1;;0,90;;;;
+;;;M;Instruções para o Competidor 2;;O projeto está na pasta com nomeclatura e local (Pasta,Projeto,Apk) correto com o projeto e arquivo .apk;;1;;0,80;;;;
+;;;M;Instruções para o competidor 3;;"A nomenclatura do aplicativo está correta ""Aprender+""";;1;;0,50;;;;
+;;;M;Os elementos da SplashScreen incluem;;"•	Logo centralizado
+•	Fundo com gradiente
+Reduza 0,25 para cada elemento ausente ou incorreto.";;5;;0,50;;;;
+;;;M;Requisitos funcionais da SplashScreen ;;"1.Exibir a Splashscreen por 10 segundos ao entrar no app pela primeira vez [0,1]
+2.Exibir a Splashscreen por 3 segundos nas vezes seguintes [0,2]
+3.Ao entrar na tela, Iniciar animação igual ao vídeo “SplashScreen” (MidiaFiles) [0,3]
+4.Navegar automaticamente para a tela de Login após a animação [0,2]
+5.Permanecer sempre no formato vertical [0,3]";;6;;1,10;;;;
+;;;M;Os elementos da Login incluem;;"•	Logo centralizado na horizontal
+•	Texto “Digite seu PIN de acesso”
+•	4x caixas para inserir pin
+•	Botão “Entrar”
+Reduza 0,125 para cada elemento ausente ou incorreto.";;5;;0,50;;;;
+;;;M;Requisitos funcionais do Login ;;"1.Permanecer sempre no formato vertical [0,1]
+2.Exibir o teclado numérico do dispositivo assim que a tela for aberta. [0,2]
+3.Ao inserir um número, automaticamente navega para a próxima caixa de pin. [0,2]
+4.Ao deletar um número, automaticamente navega para a caixa de pin anterior. [0,2]
+5.Os inputs devem aceitar apenas a digitação de números (0 a 9). [0,2]
+6.Ao inserir um valor incorreto e clicar no botão, mudar a cor (Vermelho) das caixas por 2s e retorna ao estado inicial [0,2]
+7.Ao inserir um valor incorreto e clicar no botão, exibir toast “Pin incorreto” e limpa os quatro campos [0,2]
+8.Ao clicar no botão entrar, os campos são obrigatórios. Se alguma caixa do PIN estiver vazia, exibir toast “Todos os campos são obrigatórios” [0,2]
+9.Ao inserir “3245” e apertar no botão “Entrar” deve redirecionar para a tela inicial [0,1]";;6;;1,60;;;;
+;;;M;Os elementos da Página Inicial incluem;;"•	Texto de saudação “Olá, Estudante!”
+•	Ícone de notificação
+•	Carrossel
+•	Indicador para o estado do carrossel
+•	Texto “Artigos”
+•	Lista de artigos
+•	Artigo: Título, Descrição, Data
+•	Menu Inferior com 3 opções: Tela Home, Tela Perfil, Tela Resumos
+•	Carrossel: Título do artigo, Botão “Começar agora”
+Reduza 0,12 para cada elemento ausente ou incorreto.";;5;;1,00;;;;
+;;;M;Requisitos funcionais da Página Inicial ;;"1.O carrossel tem que ter exatamente 3 artigos (Título) que estão presentes na lista de artigos(MidiaFiles) [0,3]
+2.O indicador tem que indicar o estado atual do carrossel [0,2]
+3.A lista de artigos tem que estar puxando os dados do JSON, exibindo seu titulo, descrição e data respectivamente. [0,3]
+4.Ao clicar no artigo de ID = 2, o usuário deverá ser levado para a tela de artigos, exibindo os dados do respectivo do artigo que foi clicado. [0,4]";;6;;1,20;;;;
+;;;M;Os elementos da página de resumos incluem;;"•	Menu Inferior com 3 opções: Perfil, Home e Resumos
+•	Botão com ícone de microfone
+•	Texto “Grave seus resumos e salve aqui” centralizado na horizontal e vertical da tela
+•	Card com áudio gravado: ícone de play,Título,Descrição,ícone de lixeira (Opcional: Audio no MidiaFiles)
+•	ProgressBar indicando o tempo que resta para o usuário gravar o áudio
+Reduza 0,2 para cada elemento ausente ou incorreto.";;5;;1,00;;;;
+;;;M;Requisitos funcionais da página de resumos - 1;;"1.Ao clicar no botão com ícone de microfone, o ícone ficará vermelho e a partir do momento, o áudio está sendo gravado [0,5]  
+2.No mesmo momento a progressbar começa a subir contabilizando um timer de 1 minuto no máximo. [0,4]  
+3.Ao apertar novamente no botão de microfone, o áudio para de ser gravado, salva a gravação, adiciona no topo da lista de audio e o botão volta a ser branco. [0,2]";;6;;1,10;;;;
+;;;M;Requisitos funcionais da página de resumos - 2;;"1.Caso o tempo de 1 minuto chegue ao fim, a gravação é encerrada automáticamente e o áudio é adicionado no topo da lista, sempre acima do último áudio gravado (Verificar o audio respectivo). [0,4]  
+2.Ao clicar no ícone de play no inicio do card, é possível escutar o áudio clicado e somente o icone do audio clicado é alterado para um icone de stop e só após finalizar (acabando o tempo ou clicando no botão stop), será possivel ouvir outro áudio.. [0,3]
+3.Ao clicar no ícone de stop, alterar para play somente o item clicado e parar a reprodução do áudio[0,2]
+4.Ao clicar no ícone de lixeira, somente o audio do icone que foi clicado deve ser deletado[0,1]";;6;;1,00;;;;
+;;;M;Os elementos da página artigo incluem;;"•	Aba  superior: Seta para a esquerda, Ícone compartilhar
+•	Título respectivo do artigo (MidiaFiles)
+•	Descrição de criação e data de publicação
+•	Vídeos respectivo do artigo
+•	Informações sobre o artigo
+•	Aba inferior: Ícone de tamanho de fonte, Botão “Ouvir artigo”, Botão de configuração
+•	ProgressBar para alterar o brilho do celular com dois ícones (Lua e Sol)
+Reduza 0,15 para cada elemento ausente ou incorreto.";;5;;1,00;;;;
+;;;M;Requisitos funcionais da Página artigo - 1;;"1.É possível deixar a tela em formato horizontal e em formato vertical [0,2]  
+2.Ao clicar na seta de voltar, volta para a tela inicial [0,2]  
+3.Ao clicar no ícone de alterar tamanho da fonte, exibe um alertdialog que seja possível alterar o tamanho da fonte do aplicativo entre “Pequeno”, “Médio” e “Grande"". [0,4]  
+4.É possível alterar o brilho do celular, usando o ProgressBar, estando respectivamente nos mesmos níveis.(Teste Físico) [0,4]  
+5.É necessário rolar a tela para baixo para visualizar todo o conteúdo do artigo [0,1]";;6;;1,30;;;;
+;;;M;Requisitos funcionais da Página artigo - 2;;"1.O Menu Inferior (Ícone de tamanho de fonte, Botão “Ouvir artigo”, Botão de configuração) deve ser fixo e estático na tela. [0,2]  
+2.Ao clicar no ícone de Ouvir artigo, o vídeo começa a rodar com áudio, indo do início até o final do tempo do vídeo e o texto desse botão deve ser alterado para “Pausar reprodução”. [0,2]
+3.Ao clicar em “Pausar reprodução”, o texto deve voltar para “Ouvir artigo” e o vídeo deve ser pausado;[0,2]
+4.Caso o video esteja pausado, e o usuário clique novamente em Ouvir artigo, ele deve continuar a reprodução da onde havia parado.[0,2]
+5.Os textos devem ser puxados dos dados do JSON ""artigo_2_detalhado"" (MidiaFiles) [0,2]";;6;;1,00;;;;
+;;;M;Os elementos da página de perfil incluem;;"•	Menu Inferior com 3 opções: Tela Home, Tela Perfil, Tela Resumos
+•	Título “Perfil” na barra superior, com ícone de voltar no canto esquerdo.
+•	Imagem do usuário (avatar/redonda) ao centro, com ícone de câmera sobreposto no canto inferior direito da imagem.
+•	Botão “Editar Perfil” com ícone e texto “Editar Perfil”
+•	Seção “Configurações”, com título em negrito
+•	Botão de alternância “Tema Escuro” com: ,Ícone respectivo, Texto “Tema Escuro”, Toggle	 
+•	Botão de alternância “Alto Contraste” com: Ícone respectivo, Texto “Alto Contraste”, Toggle 
+•	Botão de seleção “Idioma: Português (automático)”, com: Ícone de globo, Ícone de seta
+•	Botão de alternância “Notificações” com:Ícone de sino, Texto “Notificações”, Toggle cinza à direita
+•	Botão “Sair”: Fundo roxo, centralizado, Ícone de saída à esquerda do texto, Texto branco “Sair” ao centro
+Reduza 0,15 para cada elemento ausente ou incorreto.";;4;;1,50;;;;
+;;;M;Requisitos funcionais da Página de perfil;;"1.Permanecer sempre no formato vertical [0,2]  
+2.O botão de voltar deve retornar para a tela anterior ao ser pressionado, sem perder o estado do app. [0,3]  
+3.Avatar do usuário: Ao tocar no ícone de câmera sobreposto, exibir um modal com duas opções: a) “Tirar foto” (abre a câmera). b) “Escolher da galeria” (abre seletor de imagens) [0,4]  
+4.Após escolher uma imagem e capturar uma imagem, deve atualizar o avatar exibido com a nova respectiva foto. [0,3]  
+5.Alternância “Tema Escuro”: Ativar/desativar o modo escuro do app imediatamente ao ser acionado. [0,4]  
+6.Botão “Sair”: Redireciona para a tela de login [0,2]";;6;;1,80;;;;
+;;;M;Demandas Gerais;;O Aplicativo possui suporte multilíngue (Português e Inglês) baseado na linguagem do sistema.;;4;;0,40;;;;
+;;;M;Demandas Gerais;;Existe uma navegação entre todas as telas criadas via barra inferior persistente com indicação de de status para a tela respectiva.;;4;;0,80;;;;
+;;;J;Demandas Gerais;;;;4;;1,00;;;;
+;;;;;0;O layout, design e usabilidade não segue boa práticas de UI /UX  e as diretrizes de design fornecidas. Há desalinhamentos, fontes incorretas, cores fora do padrão e inconsistência visual evidente.;;;;;;;;
+;;;;;1;O layout, design e usabilidade seguem parcialmente as boa práticas de UI /UX e suas diretrizes, mas apresenta problemas de alinhamento, uso inadequado da paleta de cores/fontes de texto ou inconsistências visuais.;;;;;;;;
+;;;;;2;O layout, design e usabilidade segue as diretrizes com um bom desing de UI/UX, com a fonte Montserrat, uso correto da paleta de cores e um bom alinhamento. Pequenos ajustes seriam necessários, mas a identidade visual é preservada.;;;;;;;;
+;;;;;3;O layout, design e usabilidade está surpreendente segundo os design de UI/UX. Uso correto da fonte Montserrat, paleta de cores, alinhamento e proporções impecáveis. Apresentação visual supera os padrôes da industria.;;;;;;;;
+;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;
+D1;Testes ;3;;;;;;;;;;;;
+;;;M;Demandas Gerais: Entrega do repositório;;"1.O projeto foi entregue dentro do servidor no tempo proposto [0,50];
+2.A nomenclatura do repositório está conforme prova: 08_Modulo_D1_XX;[0,15];
+3.Ao entrar no aplicativo caso não tenha internet, a tela inicial (Somente na tela inicial) deve apresentar uma faixa vermelha com mensagem indicando uso do aplicativo em modo off-line e informando que os dados podem não estar totalmente atualizados, por conta do uso sem internet;[0,3];
+4.Caso o usuário já esteja logado no app e a internet cair, independente da tela que ele esteja ele deverá receber uma mensagem indicando a falta de conectividade e ao abrir/voltar a tela inicial a faixa vermelha com mensagem indicando uso do aplicativo em modo off-line e in-formando que os dados podem não estar totalmente atualizados, por conta do uso sem internet, também deve aparecer;[0,3]
+5.Caso o usuário esteja utilizando o aplicativo em modo off-line e a internet volte, a tarja ver-melha com a mensagem indicando uso do aplicativo em modo off-line e informando que os dados podem não estar totalmente atualizados, por conta do uso sem internet, seve ser removida;[0,3]
+6.Na “Tela Cadastro de Professor”, deve haver bloqueio para que não seja possível o usuário realizar o prin-tscreen, no caso de tentativa o usuário deverá receber uma mensagem de aviso (Corrigir em dispositvo fisico e verificar galeria do dispositivo).[0,3]";;1;;1,85;;;;
+;;;M;Dashboard - Cabeçalho:;;"1.Ícone Home;[0,05]
+2.Texto de título: “Dashboard”;[0,05]
+3.Botão de seleção do formato Card;[0,05]
+4.Botão de seleção do formato Lista;[0,05]";;3;;0,20;;;;
+;;;M;Dashboard - Campo Pesquisa e Listagem de Cursos:;;"5.A página deve conter um campo de pesquisa e a lista com os cursos;[0,1]
+6.O campo de pesquisa deve conter um placeholder “Busca” e um ícone/botão de pesquisa;[0,1]
+7.A listagem dos cursos deve estar disponível em 2 versões, Cards e Lista, a visualização deve ocorrer conforme seleção do botão no cabeçalho da tela;[0,15]
+8.Os dados da lista de curso devem ser consumidos do arquivo Json (dados.json), contido no MediaFiles;[0,2]
+9.Cada item da lista de cursos deve conter: Gráfico e número demonstrando a porcentagem concluída do curso;[0,2] / Nome Breve do curso;[0,05]";;3;;0,80;;;;
+;;;M;Dashboard - Botões e Navegação:;;"10.Deve haver na tela um Float Button Adicionar, que deverá redirecionar para tela de Cadastro de Cursos;[0,05]
+11.No Rodapé da tela deverá existir um NavigationBar com os itens (Contendo texto e ícone):
+a)“Cursos”: Desativado;[0,05]
+b)“Professores”: Redirecionar para tela de listagem de professores;[0,05]
+c)“Relatórios”: Redirecionar para tela de relatórios.[0,05]";;3;;0,20;;;;
+;;;M;Cadastro de Cursos - Cabeçalho:;;"1.Ícone Home, se clicado deve redirecionar o usuário para tela Dashboard;[0,1]
+2.Texto de título: “Cursos - Novo”;[0,1]
+";;3;;0,20;;;;
+;;;M;Cadastro de Cursos - Formulario:;;"3.Nome Completo, tipo texto – min. 10 caracteres e max. 50, com ao menos nome e um sobrenome;[0,1]
+4.Nome Breve, tipo texto – max. 15 Caracteres;[0,05]
+5.Campo categoria, deve ter as categorias dos cursos (consumir do arquivo JSON);[0,1]
+6.Campo visível, tipo On/Off;[0,05]
+7.Campos Data Início / Data Fim, devem ser do tipo data e permitir a seleção no calendário;[0,05]
+8.O campo data inicio: O app não deve permitir que os dados sejam gravados com seleção da data anterior ao dia de hoje;[0,05]
+9.O campo data fim: O app não deve permitir que os dados sejam gravados caso a seleção desta data seja anterior a data início;[0,05]
+10.Sumário do curso, tipo texto – Múltiplas linhas. Máximo 200 caracteres;[0,05]
+11.Campo Formato, deve possuir as seguintes opções:-Atividade Única,-Formato Social,-Formato tópicos,
+-Formato semanal;[0,05]
+12.Lista Professor, lista dos professores adicionados ao curso;[0,1]
+13.Botão/Ícone “+” no topo da lista de professores, ao dar um Tap deverá apresentar o modal de adição de professores;[0,1]
+14.Botão Salvar, deve-se salvar o curso, esses dados devem ser persistidos, quer dizer ao fechar o app e abrir novamente as informações do novo curso devem ser apresentadas na Home (página dashboard cursos);[0,15]
+15.Botão X ou Cancelar, ao dar um Tap deve redirecionar para tela Dashboard;[0,05]";;6;;0,95;;;;
+;;;M;Cadastro de Cursos - Seleção de Professores;;"16.Na lista de professores deve conter a opção de “swipe to delete” (arrastar para esquerda – exibir ícone de lixeira) ao clicar na lixeira o professor deve ser removido da lista;[0,1]
+17.A lista deve aceitar no máximo 5 professores;[0,1]
+18.Modal seleção múltipla professores: deve exibir a lista de professores (consumir do JSON);[0,1] 
+19.A lista de professores no modal deve apresentar nome do professor e botão (+) ou botão (-);[0,05]
+20.Caso o professor já esteja com nome adiciona a lista na tela de cadastro de cursos, o botão deverá ser (-) e ao dar um Tap deverá mudar para o botão (+);[0,05]
+21.Caso o professor não tenha seu nome adiciona a lista na tela de cadastro de cursos, o botão deverá ser (+) e ao dar um Tap deverá mudar para o botão (-);[0,05]
+22.Ao clicar nos botões + ou -, essa ação refletiu na lista de professores contida na tela de cadastro de cursos, quando clicado no botão + e fechamos o modal o professor foi adicionado a lista, quando clicado no botão - e fechado o modal o nome do professor é retidado da lista;[0,2]";;3;;0,65;;;;
+;;;M;Listagem de Professores - Cabeçalho:;;"1.Ícone Home, se clicado deve redirecionar o usuário para tela Dashboard;[0,1]
+2.Texto de título: “Professores”;[0,1]";;3;;0,20;;;;
+;;;M;Lsiatgem de Professores - Geral;;"3.Deve conter um campo de pesquisa com placeholder “Busca” e um ícone/botão de pesquisa;[0,05]
+4.Lista dos professores, contendo nome do professor e descrição do professor (consumir do arquivo JSON);[0,1]
+5.Ao pressionar e segurar (LongPress) um item na lista de professores, deverá ser exibido um ícone de lixeira somente no item pressionado e, ao clicar no ícone, somente esse professor deve ser removido da lista;[0,15]
+";;3;;0,30;;;;
+;;;M;Listagem de Professores - Botões e Navegação:;;"6.Deve haver na tela um Float Button Adicionar, que deverá redirecionar para tela de Cadastro de Professores;[0,05]
+7.No Rodapé da tela deverá existir um NavigationBar com os itens (Contendo texto e ícone):
+a)“Cursos”: Redirecionar para tela inicial;[0,05]
+b)“Professores”: Desativado;[0,05]
+c)“Relatórios”: Redirecionar para tela de relatórios.[0,05]";;3;;0,20;;;;
+;;;M;Cadastro de Professores - Cabeçalho:;;"1.Ícone Home, se clicado deve redirecionar o usuário para tela Dashboard;[0,1]
+2.Texto de título: “Professores - Novo”;[0,1]";;3;;0,20;;;;
+;;;M;Cadastro de Professores - Formulario:;;"3.Nome, tipo texto – máximo 60 caracteres;[0,05]
+4.Campo e-mail;[0,05]
+5.Campo telefone;[0,05]
+6.Campo telefone deverá aceitar digitação apenas de números;[0,05]
+7.Campo telefone ao dar um Tap deverá habilitar teclado apenas numérico;[0,05] 
+8.Campo telefone deve conter máscara “(99) 99999-9999”;[0,05]
+9.Campo descrição: máximo 200 caracteres;[0,05]
+10.Espaço representando área de uma imagem;[0,05]
+11.Área de Imagem, ao clicar nesta área deve ser possível, realizar a escolha de uma imagem na galeria;[0,05]
+12.Área de Imagem, após a escolha da imagem na galeria do dispositivo, à mesma deve aparecer no áera da imagem;[0,1]
+13.Deve ser possível dar zoom na imagem inserida na área de imagem através de gesto de pinça;[0,05]
+14.Botão Salvar: Ao clicado, o professor deve ser adicionado na lista de professores e permanecer listado após reiniciar o aplicativo e o usuário deve ser redirecionado para tela de listagem de professores;[0,2]
+15.Botão X ou Cancelar, ao dar um Tap deve redirecionar para tela Dashboard;[0,05]";;3;;0,85;;;;
+;;;M;Relatórios - Cabeçalho:;;"1.Ícone Home, se clicado deve redirecionar o usuário para tela Dashboard;[0,1]
+2.Texto de título: “Relatórios”;[0,1]";;3;;0,20;;;;
+;;;M;Relatórios - Geral;;"3.Deverá conter na tela uma caixa de cards de cursos selecionados, esta caixa deverá ter um botão/ícone de lupa;[0,05]
+4.Ao dar um Tap na lupa contida na caixa de cursos selecionados, deverá abrir o modal de múltipla seleção de cursos;[0,05]
+5.A listagem dos cursos no modal deverá ser consumida do arquivo JSON;[0,1]
+6.Deve ser possivel, marcar ou desmarcar um curso nesta lista do modal e ao fechar o mesmo a lista de cursos selecionados deve ser atualizada;[0,1]
+7.Deverá conter na tela uma caixa de cards de professores selecionados, esta caixa deverá ter um botão/ícone de lupa;[0,05]
+8.Ao dar um Tap na lupa contida na caixa de professores selecionados, deverá abrir o modal de múltipla seleção de professores; [0,05]
+9.A listagem dos professores no modal deverá ser consumida do arquivo JSON;[0,1]
+10.Deve ser possivel, marcar ou desmarcar um professor nesta lista do modal e ao fechar o mesmo a lista de professores selecionados deve ser atualizada;[0,1]
+11.Botão “Gerar Relatório”;[0,05]
+12.Caixa de texto múltiplas linhas para exibição do relatório – deverá receber informações somente de forma automática, após o clique no Botão “Gerar Relatório”, não sendo possível a inserção de informações manualmente ;[0,1]
+13.Ao dar um tap no botão, “Gerar Relatório”, a caixa de texto múltiplas linhas para exibição do relatório, deverá receber as informações, vindas do arquivo JSON, de todos Cursos e Professores selecionados;[0,1]";;3;;0,85;;;;
+;;;M;Relatórios - Botões e Navegação:;;"14.Deve haver na tela um Float Button Salvar, ao entrar na tela deve iniciar com status de desativado;[0,05]
+15.Quando caixa de texto múltiplas linhas contendo a exibição do relatório, receber informações, o Float Button Salvar, deverá ser habilitado;[0,05]
+16.Ao dar um tap no Float Button Salvar, deverá ser salvo um arquivo do tipo PDF, na pasta Downloads, contida no armazenamento interno do dispositivo;[0,10]
+17.No Rodapé da tela deverá existir um NavigationBar com os itens (Contendo texto e ícone):
+a)“Cursos”: Redirecionar para tela inicial;[0,05]
+b)“Professores”: Redirecionar para tela de listagem de professores;[0,05]
+c)“Relatórios”: Desativado. [0,05]";;5;;0,35;;;;
+;;;M;Teste Automatizado etapa - 1;;A aplicação inicia normalmente;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 2;;Mensagem de erro: “Caracteres inválidos não são aceitos”.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 3;;"Curso ""Matemática-Avançada"" exibido.";;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 4;;"Exibir cursos ""Matemática"" e ""Matemática-Avançada"".";;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 5;;"Mensagem ""Nenhum curso encontrado"" ou similar.";;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 6;;Todos os cursos são exibidos novamente;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 7;;Visualização da lista de cursos em formato grid e botão correspondente ao modo atual fica destacado/ativo.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 8;;"Modal exibindo informações do curso de ""Lógica de Programação""";;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 9;;Visualização da lista de cursos em formato lista e botão correspondente ao modo atual fica destacado/ativo.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 10;;Modal de alteração de curso Lógica de Programação com os dados preenchidos.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 11;;Redirecionamento para a tela de Cadastro de Cursos.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 12;;Mensagem “Nome completo é obrigatório”;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 13;;O Nome Completo “Desenvolvimento de Aplicativos Móveis” é exibido no campo.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 14;;Mensagem “Nome breve é obrigatório”;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 15;;O Nome Breve “Mobile” é exibido no campo.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 16;;Mensagem “Categoria é obrigatório”;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 17;;Categoria “Qualidade de Software”, fica selecionada no Combo Categorias.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 18;;Mensagem “Data início é obrigatória”;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 19;;Mensagem “Data início não pode ser anterior ao dia atual”;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 20;;A data “12/11/2025” aparece selecionada no campo data início;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 21;;Mensagem “Data fim não pode ser anterior a data de início”;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 22;;A data “12/12/2025” aparece selecionada no campo data fim;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 23;;Mensagem “Selecione ao menos um professor”;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 24;;Mensagem de erro informando o número máximo permitido.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 25;;2 Professores são removidos e os ícones alteram seu estado;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 26;;Curso é salvo, é exibido a mensagem “Curso salvo com sucesso!” e usuário redirecionado para o Dashboard.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 27;;Redirecionamento para a tela de Professores.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 28;;Redirecionamento para a tela de Cadastro de Professores.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 29;;Mensagem “Nome é obrigatório”;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 30;;O Nome “Robson Denner” é exibido no campo.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 31;;Mensagem de erro informando o formato inválido do E-mail.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 32;;O Email é exibido no campo.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 33;;Professor é salvo, é exibido a mensagem “Professor salvo com sucesso!” e usuário redirecionado para a tela Professores.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 34;;Redirecionamento para a tela de Relatórios.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 35;;Mensagem de erro informando a necessidade de selecionar pelo menos um curso ou professor.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 36;;Abre um modal para seleção múltipla de cursos.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 37;;Icone de “+” do curso “Matemática” é alterado para o ícone “-”;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 38;;Icone de “+” do curso “Português” é alterado para o ícone “-”;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 39;;Icone de “+” do curso “Biologia” é alterado para o ícone “-”;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 40;;Icone de “-” do curso “Biologia” é alterado para o ícone “+”;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 41;;Modal é fechado e os cursos escolhidos aparecem na caixa de cursos selecionados.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 42;;Curso “Matemática” é removido da caixa de cursos selecionados.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 43;;Abre o modal de seleção múltipla de professores.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 44;;Icone de “+” do professor “Ana Silva” é alterado para o ícone “-”;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 45;;Icone de “+” do professor “Caio Martins” é alterado para o ícone “-”;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 46;;Icone de “-” do professor “Caio Martins” é alterado para o ícone “+”;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 47;;Modal é fechado e apenas a professora “Ana Silva” aparece na caixa de professores selecionados.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 48;;Relatório com dados dos cursos e professores selecionados, consumidos do arquivo Json é exibido no textarea.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 49;;PDF é gerado e exibido com os dados dos professores e cursos selecionados.;;7;;0,20;;;;
+;;;M;Teste Automatizado etapa - 50;;Usuário é redirecionado para a tela Dashboard.;;7;;0,20;;;;
+;;;M;Teste automatizado - tempo de espera;;Todas as etapas precisam ser mantidas por pelo menos 5 segundos e mensagens feedbak 5 segundos.;;4;;1,00;;;;
+;;;J;Facilidade de uso do aplicativo;;;;4;;1,00;;;;
+;;;;;0;"O aplicativo não funciona normalmente  (o aspecto encontra-se abaixo do padrão aceitável pela indústria ou 
+comércio, incluindo o fato de não ter sido finalizado.)";;;;;;;;
+;;;;;1;"O aplicativo funciona normalmente, mas faltam algumas funcionalidades (o aspecto encontra-se no 
+padrão aceitável pela indústria, comércio ou serviço.)";;;;;;;;
+;;;;;2;O aplicativo é executado normalmente e as funções foram concluídas.(o aspecto encontra-se com pequena melhoria em relação ao padrão aceitável pela indústria, comércio ou serviço.);;;;;;;;
+;;;;;3;O aplicativo funciona normalmente e a experiência funcional é boa. (o aspecto encontra-se muito acima do padrão aceitável pela indústria, comércio ou serviço, sendo de excelência.);;;;;;;;
+;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;
+;;;;;;;;;;;"Total
+Mark";0,00;;
