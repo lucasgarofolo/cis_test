@@ -84,12 +84,16 @@ class SimulationController extends Controller
                 'code' => $module->code,
                 'order' => $module->order,
                 'aspects' => $module->aspects->map(function (Aspect $aspect) use ($evaluations) {
+                    $effectiveMaxScore = $aspect->type === AspectType::Medido
+                        ? (float) $aspect->subItems->sum('max_score')
+                        : (float) ($aspect->max_score ?? 0);
+
                     $base = [
                         'id' => $aspect->id,
                         'name' => $aspect->name,
                         'type' => $aspect->type->value,
                         'order' => $aspect->order,
-                        'max_score' => (float) ($aspect->max_score ?? 0),
+                        'max_score' => $effectiveMaxScore,
                     ];
 
                     if ($aspect->type === AspectType::Julgamento) {

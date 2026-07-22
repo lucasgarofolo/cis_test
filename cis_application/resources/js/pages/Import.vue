@@ -9,22 +9,39 @@ defineOptions({
     },
 });
 
-interface ImportStats {
-    modules: number;
+interface ModuleStat {
+    id: number;
+    name: string;
+    code: string | null;
+    aspects: number;
+    sub_items: number;
+}
+
+interface ImportResult {
+    module: { id: number; name: string; code: string | null };
     aspects: number;
     sub_items: number;
 }
 
 const props = defineProps<{
-    stats: ImportStats;
-    importResult: ImportStats | null;
+    modules: ModuleStat[];
+    importResult: ImportResult | null;
     importError: string | null;
 }>();
 
-const hasData = computed(() => props.stats.modules > 0);
 const showModal = ref(false);
 
-const form = useForm({ file: null as File | null });
+const form = useForm({
+    module_id: null as number | null,
+    file: null as File | null,
+});
+
+const selectedModule = computed(() => props.modules.find((m) => m.id === form.module_id) ?? null);
+const hasExistingData = computed(() => (selectedModule.value?.aspects ?? 0) > 0);
+
+function moduleLabel(module: ModuleStat): string {
+    return module.code ? `${module.code} — ${module.name}` : module.name;
+}
 
 function handleFile(e: Event) {
     const target = e.target as HTMLInputElement;
@@ -33,6 +50,10 @@ function handleFile(e: Event) {
 }
 
 function submit() {
+    if (!form.module_id) {
+        form.setError('module_id', 'Selecione o Sub que está sendo importado.');
+        return;
+    }
     if (!form.file) {
         form.setError('file', 'Selecione um arquivo para importar.');
         return;
@@ -41,7 +62,7 @@ function submit() {
 }
 
 function requestSubmit() {
-    if (hasData.value) {
+    if (hasExistingData.value) {
         showModal.value = true;
     } else {
         submit();
@@ -67,8 +88,8 @@ function confirmReimport() {
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
             </svg>
             <span>
-                Importação concluída:
-                <strong>{{ importResult.modules }} módulos</strong>,
+                Importação concluída para o módulo
+                <strong>{{ importResult.module.code ? `${importResult.module.code} — ` : '' }}{{ importResult.module.name }}</strong>:
                 <strong>{{ importResult.aspects }} aspectos</strong>,
                 <strong>{{ importResult.sub_items }} sub-itens</strong>.
             </span>
@@ -88,38 +109,57 @@ function confirmReimport() {
             </div>
         </div>
 
-        <!-- Current stats -->
-        <div v-if="hasData" class="rounded-xl border border-sidebar-border/70 bg-white p-6 dark:border-sidebar-border dark:bg-sidebar">
+        <!-- Current stats per module -->
+        <div v-if="modules.length > 0" class="rounded-xl border border-sidebar-border/70 bg-white p-6 dark:border-sidebar-border dark:bg-sidebar">
             <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                Gabarito atual
+                Gabarito atual por Sub
             </h2>
-            <div class="grid grid-cols-3 gap-4">
-                <div class="rounded-lg bg-muted/50 p-4 text-center">
-                    <p class="text-2xl font-bold">{{ stats.modules }}</p>
-                    <p class="text-sm text-muted-foreground">Módulos</p>
-                </div>
-                <div class="rounded-lg bg-muted/50 p-4 text-center">
-                    <p class="text-2xl font-bold">{{ stats.aspects }}</p>
-                    <p class="text-sm text-muted-foreground">Aspectos</p>
-                </div>
-                <div class="rounded-lg bg-muted/50 p-4 text-center">
-                    <p class="text-2xl font-bold">{{ stats.sub_items }}</p>
-                    <p class="text-sm text-muted-foreground">Sub-itens</p>
-                </div>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="border-b border-border text-left">
+                            <th class="px-3 py-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Sub</th>
+                            <th class="px-3 py-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Aspectos</th>
+                            <th class="px-3 py-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Sub-itens</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-border">
+                        <tr v-for="module in modules" :key="module.id">
+                            <td class="px-3 py-2 text-sm">{{ moduleLabel(module) }}</td>
+                            <td class="px-3 py-2 text-sm">{{ module.aspects }}</td>
+                            <td class="px-3 py-2 text-sm">{{ module.sub_items }}</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
 
         <!-- Upload form -->
         <div class="rounded-xl border border-sidebar-border/70 bg-white p-6 dark:border-sidebar-border dark:bg-sidebar">
             <h2 class="mb-1 text-base font-semibold">
-                {{ hasData ? 'Reimportar gabarito' : 'Importar gabarito' }}
+                {{ hasExistingData ? 'Reimportar gabarito do módulo' : 'Importar gabarito do módulo' }}
             </h2>
             <p class="mb-6 text-sm text-muted-foreground">
-                Selecione o arquivo CSV ou XLSX exportado do sistema da prova.
-                {{ hasData ? 'Os dados existentes serão substituídos.' : '' }}
+                Selecione o Sub e o arquivo CSV ou XLSX exportado do sistema da prova.
+                {{ hasExistingData ? 'Os aspectos e sub-itens existentes desse módulo serão substituídos.' : '' }}
             </p>
 
             <form class="flex flex-col gap-4" @submit.prevent="requestSubmit">
+                <div>
+                    <label class="mb-1.5 block text-sm font-medium">Sub (Módulo)</label>
+                    <select
+                        v-model="form.module_id"
+                        class="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                        required
+                    >
+                        <option :value="null" disabled>Selecione...</option>
+                        <option v-for="module in modules" :key="module.id" :value="module.id">
+                            {{ moduleLabel(module) }}
+                        </option>
+                    </select>
+                    <p v-if="form.errors.module_id" class="mt-1 text-xs text-red-600">{{ form.errors.module_id }}</p>
+                </div>
+
                 <!-- File drop area -->
                 <label
                     class="flex cursor-pointer flex-col items-center gap-3 rounded-lg border-2 border-dashed border-border p-8 transition-colors hover:border-primary hover:bg-muted/30"
@@ -152,11 +192,11 @@ function confirmReimport() {
 
                 <button
                     type="submit"
-                    :disabled="form.processing || !form.file"
+                    :disabled="form.processing || !form.file || !form.module_id"
                     class="self-start rounded-lg bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     <span v-if="form.processing">Importando...</span>
-                    <span v-else>{{ hasData ? 'Reimportar' : 'Importar' }}</span>
+                    <span v-else>{{ hasExistingData ? 'Reimportar' : 'Importar' }}</span>
                 </button>
             </form>
         </div>
@@ -172,7 +212,8 @@ function confirmReimport() {
             <div class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl dark:bg-sidebar">
                 <h3 class="mb-2 text-base font-semibold">Confirmar reimportação</h3>
                 <p class="mb-6 text-sm text-muted-foreground">
-                    Isso apagará todos os módulos, aspectos e sub-itens existentes. Deseja continuar?
+                    Isso apagará os aspectos e sub-itens existentes do módulo
+                    <strong>{{ selectedModule ? moduleLabel(selectedModule) : '' }}</strong>. Deseja continuar?
                 </p>
                 <div class="flex justify-end gap-3">
                     <button

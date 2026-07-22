@@ -27,10 +27,10 @@ class ReportController extends Controller
             $rows = [];
 
             foreach ($module->aspects as $aspect) {
-                $aspectMax = (float) ($aspect->max_score ?? 0);
-                $moduleMax += $aspectMax;
-
                 if ($aspect->type === AspectType::Julgamento) {
+                    $aspectMax = (float) ($aspect->max_score ?? 0);
+                    $moduleMax += $aspectMax;
+
                     $anchorSubItem = $aspect->subItems->sortByDesc('max_score')->first();
                     $eval = $anchorSubItem ? $evaluations->get($anchorSubItem->id) : null;
                     $obtained = 0.0;
@@ -48,6 +48,8 @@ class ReportController extends Controller
                         'percentage' => $aspectMax > 0 ? round($obtained / $aspectMax * 100, 1) : 0.0,
                     ];
                 } else {
+                    $moduleMax += (float) $aspect->subItems->sum('max_score');
+
                     foreach ($aspect->subItems as $subItem) {
                         $subMax = (float) $subItem->max_score;
                         $eval = $evaluations->get($subItem->id);

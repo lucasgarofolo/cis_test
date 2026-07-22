@@ -6,7 +6,6 @@ use App\Enums\AspectType;
 use App\Models\Evaluation;
 use App\Models\Module;
 use App\Models\Simulation;
-use App\Models\SubItem;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -21,14 +20,12 @@ class EvaluationController extends Controller
             'evaluations.*.sub_item_id' => ['required', 'integer', 'exists:sub_items,id'],
             'evaluations.*.value' => ['required', 'numeric', 'min:0', 'max:3'],
             'evaluations.*.observation' => ['nullable', 'string', 'max:2000'],
-            'evaluations.*.max_score' => ['sometimes', 'nullable', 'numeric', 'min:0'],
         ]);
 
         DB::transaction(function () use ($data) {
             $now = now();
             $simulationId = $data['simulation_id'];
 
-            $maxScoreUpdates = [];
             $upsertRows = [];
 
             foreach ($data['evaluations'] as $item) {
@@ -40,18 +37,10 @@ class EvaluationController extends Controller
                     'created_at' => $now,
                     'updated_at' => $now,
                 ];
-
-                if (isset($item['max_score'])) {
-                    $maxScoreUpdates[$item['sub_item_id']] = $item['max_score'];
-                }
             }
 
             if (! empty($upsertRows)) {
                 Evaluation::upsert($upsertRows, ['simulation_id', 'sub_item_id'], ['value', 'observation', 'updated_at']);
-            }
-
-            foreach ($maxScoreUpdates as $subItemId => $maxScore) {
-                SubItem::where('id', $subItemId)->update(['max_score' => $maxScore]);
             }
         });
 
@@ -77,10 +66,10 @@ class EvaluationController extends Controller
             $moduleMax = 0.0;
 
             foreach ($module->aspects as $aspect) {
-                $aspectMax = (float) ($aspect->max_score ?? 0);
-                $moduleMax += $aspectMax;
-
                 if ($aspect->type === AspectType::Julgamento) {
+                    $aspectMax = (float) ($aspect->max_score ?? 0);
+                    $moduleMax += $aspectMax;
+
                     $anchorSubItem = $aspect->subItems->sortByDesc('max_score')->first();
                     if ($anchorSubItem) {
                         $eval = $evaluations->get($anchorSubItem->id);
@@ -89,6 +78,8 @@ class EvaluationController extends Controller
                         }
                     }
                 } else {
+                    $moduleMax += (float) $aspect->subItems->sum('max_score');
+
                     foreach ($aspect->subItems as $subItem) {
                         $eval = $evaluations->get($subItem->id);
                         if ($eval) {

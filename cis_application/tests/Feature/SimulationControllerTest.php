@@ -90,6 +90,45 @@ class SimulationControllerTest extends TestCase
         );
     }
 
+    public function test_show_derives_medido_aspect_max_score_from_sub_items_when_aspect_max_score_is_null(): void
+    {
+        $module = Module::create(['name' => 'Módulo A', 'code' => 'A', 'order' => 1]);
+
+        $aspect = Aspect::create([
+            'module_id' => $module->id,
+            'name' => 'Aspecto Medido Sem Max',
+            'type' => AspectType::Medido,
+            'max_score' => null,
+            'order' => 1,
+        ]);
+        SubItem::create([
+            'aspect_id' => $aspect->id,
+            'description' => 'Sub-item 1',
+            'max_score' => 1.50,
+            'order' => 1,
+        ]);
+        SubItem::create([
+            'aspect_id' => $aspect->id,
+            'description' => 'Sub-item 2',
+            'max_score' => 0.75,
+            'order' => 2,
+        ]);
+
+        $simulation = Simulation::create([
+            'module_id' => $module->id,
+            'title' => 'Simulado A',
+            'simulated_at' => now(),
+            'notes' => null,
+        ]);
+
+        $response = $this->get(route('simulations.show', $simulation));
+
+        $response->assertInertia(fn (Assert $page) => $page
+            ->component('Simulation/Show')
+            ->where('structure.0.aspects.0.max_score', 2.25)
+        );
+    }
+
     public function test_index_passes_modules_for_the_create_form(): void
     {
         Module::create(['name' => 'Módulo A', 'code' => 'A', 'order' => 1]);

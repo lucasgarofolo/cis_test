@@ -61,8 +61,6 @@ const props = defineProps<{
 // Reactive evaluation state
 const evalValues = reactive<Record<number, number>>({});
 const evalObs = reactive<Record<number, string>>({});
-const subItemMaxScores = reactive<Record<number, number>>({});
-const dirtyMaxScores = reactive<Set<number>>(new Set());
 const obsVisible = reactive<Record<number, boolean>>({});
 const moduleOpen = reactive<Record<number, boolean>>({});
 const aspectOpen = reactive<Record<number, boolean>>({});
@@ -83,7 +81,6 @@ function initState() {
                 evalObs[anchorId] = aspect.evaluation?.observation ?? '';
             } else {
                 for (const si of aspect.sub_items) {
-                    subItemMaxScores[si.id] = si.max_score;
                     evalValues[si.id] = si.evaluation?.value ?? 0;
                     evalObs[si.id] = si.evaluation?.observation ?? '';
                 }
@@ -92,21 +89,27 @@ function initState() {
     }
 }
 
+function aspectScore(aspect: AspectData): { score: number; max: number } {
+    if (aspect.type === 'julgamento' && aspect.anchor_sub_item_id != null) {
+        const val = evalValues[aspect.anchor_sub_item_id] ?? 0;
+        return { score: (val / 3) * aspect.max_score, max: aspect.max_score };
+    }
+
+    let score = 0;
+    for (const si of aspect.sub_items) {
+        const val = evalValues[si.id] ?? 0;
+        score += val * si.max_score;
+    }
+    return { score, max: aspect.max_score };
+}
+
 function moduleScore(module: ModuleData): { score: number; max: number } {
     let score = 0;
     let max = 0;
     for (const aspect of module.aspects) {
-        max += aspect.max_score;
-        if (aspect.type === 'julgamento' && aspect.anchor_sub_item_id != null) {
-            const val = evalValues[aspect.anchor_sub_item_id] ?? 0;
-            score += (val / 3) * aspect.max_score;
-        } else {
-            for (const si of aspect.sub_items) {
-                const val = evalValues[si.id] ?? 0;
-                const ms = subItemMaxScores[si.id] ?? si.max_score;
-                score += val * ms;
-            }
-        }
+        const a = aspectScore(aspect);
+        score += a.score;
+        max += a.max;
     }
     return { score: Math.round(score * 1000) / 1000, max: Math.round(max * 1000) / 1000 };
 }
@@ -128,7 +131,6 @@ function buildPayload() {
         sub_item_id: number;
         value: number;
         observation: string | null;
-        max_score?: number;
     }> = [];
 
     for (const module of props.structure) {
@@ -142,15 +144,11 @@ function buildPayload() {
                 });
             } else {
                 for (const si of aspect.sub_items) {
-                    const entry: { sub_item_id: number; value: number; observation: string | null; max_score?: number } = {
+                    evaluations.push({
                         sub_item_id: si.id,
                         value: evalValues[si.id] ?? 0,
                         observation: evalObs[si.id] || null,
-                    };
-                    if (dirtyMaxScores.has(si.id)) {
-                        entry.max_score = subItemMaxScores[si.id];
-                    }
-                    evaluations.push(entry);
+                    });
                 }
             }
         }
@@ -187,7 +185,6 @@ async function save() {
         });
         if (res.ok) {
             lastSaved.value = new Date();
-            dirtyMaxScores.clear();
         } else {
             saveError.value = true;
         }
@@ -196,10 +193,6 @@ async function save() {
     } finally {
         isSaving.value = false;
     }
-}
-
-function onMaxScoreChange(subItemId: number) {
-    dirtyMaxScores.add(subItemId);
 }
 
 function toggleMedido(subItemId: number) {
@@ -332,8 +325,9 @@ onUnmounted(() => {
                                         {{ aspect.type }}
                                     </span>
                                 </div>
-                                <div class="shrink-0 text-right text-xs text-muted-foreground ml-3">
-                                    {{ aspect.max_score.toFixed(2) }}pts
+                                <div class="shrink-0 text-right text-xs ml-3">
+                                    <span class="font-medium text-foreground">{{ aspectScore(aspect).score.toFixed(2) }}</span>
+                                    <span class="text-muted-foreground"> / {{ aspectScore(aspect).max.toFixed(2) }}pts</span>
                                 </div>
                             </button>
 
@@ -361,40 +355,30 @@ onUnmounted(() => {
 
                                                 <div class="flex-1 min-w-0">
                                                     <p class="text-sm leading-snug">{{ si.description }}</p>
-                                                    <div class="mt-1.5 flex items-center gap-3">
-                                                        <div class="flex items-center gap-1">
-                                                            <span class="text-xs text-muted-foreground">Máx:</span>
-                                                            <input
-                                                                v-model.number="subItemMaxScores[si.id]"
-                                                                type="number"
-                                                                step="0.01"
-                                                                min="0"
-                                                                class="w-16 rounded border border-border bg-background px-1.5 py-0.5 text-xs focus:outline-none focus:ring-1 focus:ring-primary"
-                                                                @change="onMaxScoreChange(si.id)"
-                                                            />
-                                                        </div>
-                                                        <span class="text-xs text-muted-foreground">
-                                                            = <span class="font-medium">{{ ((evalValues[si.id] ?? 0) * (subItemMaxScores[si.id] ?? si.max_score)).toFixed(2) }}pts</span>
-                                                        </span>
-                                                        <button
-                                                            class="ml-auto flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
-                                                            @click="toggleObs(si.id)"
-                                                        >
-                                                            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
-                                                            </svg>
-                                                            Obs.
-                                                        </button>
-                                                    </div>
-                                                    <textarea
-                                                        v-if="obsVisible[si.id]"
-                                                        v-model="evalObs[si.id]"
-                                                        rows="2"
-                                                        placeholder="Observação..."
-                                                        class="mt-2 w-full resize-none rounded border border-border bg-background px-2 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-primary"
-                                                    />
+                                                </div>
+
+                                                <div class="flex shrink-0 flex-col items-end gap-1">
+                                                    <span class="text-sm font-medium">
+                                                        {{ ((evalValues[si.id] ?? 0) * si.max_score).toFixed(2) }}pts
+                                                    </span>
+                                                    <button
+                                                        class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+                                                        @click="toggleObs(si.id)"
+                                                    >
+                                                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+                                                        </svg>
+                                                        Obs.
+                                                    </button>
                                                 </div>
                                             </div>
+                                            <textarea
+                                                v-if="obsVisible[si.id]"
+                                                v-model="evalObs[si.id]"
+                                                rows="2"
+                                                placeholder="Observação..."
+                                                class="mt-2 w-full resize-none rounded border border-border bg-background px-2 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-primary"
+                                            />
                                         </div>
                                     </div>
                                 </template>
